@@ -11,4 +11,7 @@ public class CanIUseData
 {
     [JsonPropertyName("data")]
     public Dictionary<string, Feature> Data { get; set; } = new Dictionary<string, Feature>();
+
+    [JsonPropertyName("agents")]
+    public Dictionary<string, AgentUsage> Agents { get; set; } = new Dictionary<string, AgentUsage>();
 }

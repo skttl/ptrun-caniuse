@@ -14,9 +14,13 @@ internal sealed class CanIUseSettings
     private static Browser[] FallbackDefaultBrowsers = { Browser.chrome, Browser.edge, Browser.firefox, Browser.safari, Browser.ios_saf };
     private static double FallbackDataRefreshInterval = 14;
     private static double FallbackMaxResults = 5;
+    private static bool FallbackAllTrackedUsers = true;
+    private static double FallbackMinVersionUsage = 0.5;
     internal Browser[] DefaultBrowsers { get; set; } = FallbackDefaultBrowsers;
     internal double DataRefreshInterval { get; set; } = FallbackDataRefreshInterval;
     internal double MaxResults { get; set; } = FallbackMaxResults;
+    internal bool AllTrackedUsers { get; set; } = FallbackAllTrackedUsers;
+    internal double MinVersionUsage { get; set; } = FallbackMinVersionUsage;
 
     private CanIUseSettings()
     {
@@ -59,6 +63,25 @@ internal sealed class CanIUseSettings
                 PluginOptionType = PluginAdditionalOption.AdditionalOptionType.Numberbox,
                 NumberBoxMin = 1,
                 NumberValue = FallbackMaxResults
+            },
+            new PluginAdditionalOption()
+            {
+                Key = nameof(AllTrackedUsers),
+                DisplayLabel = "All tracked users",
+                DisplayDescription = "Match caniuse: the percentage excludes browsers caniuse does not track. Off: those users count as unsupported.",
+                PluginOptionType = PluginAdditionalOption.AdditionalOptionType.Checkbox,
+                Value = FallbackAllTrackedUsers
+            },
+            new PluginAdditionalOption()
+            {
+                Key = nameof(MinVersionUsage),
+                DisplayLabel = "Only versions above % usage",
+                DisplayDescription = "Caniuse default browser set is > 0.5% usage. Versions at or below this share are left out of the percentage. 0 counts every version.",
+                PluginOptionType = PluginAdditionalOption.AdditionalOptionType.Numberbox,
+                NumberBoxMin = 0,
+                NumberBoxMax = 100,
+                NumberBoxSmallChange = 0.1,
+                NumberValue = FallbackMinVersionUsage
             }
         };
 
@@ -84,11 +107,19 @@ internal sealed class CanIUseSettings
             return;
         }
 
-        DefaultBrowsers = settings?.AdditionalOptions?.Where(x => x.Key.StartsWith(nameof(DefaultBrowsers)) && x.Value).Select(x => (Browser)Enum.Parse(typeof(Browser), x.TextValue)).ToArray() 
+        DefaultBrowsers = settings?.AdditionalOptions?
+            .Where(x => x.Key.StartsWith(nameof(DefaultBrowsers)) && x.Value && Enum.TryParse<Browser>(x.TextValue, out _))
+            .Select(x => Enum.Parse<Browser>(x.TextValue))
+            .ToArray()
             ?? FallbackDefaultBrowsers;
 
         DataRefreshInterval = (settings?.AdditionalOptions?.FirstOrDefault(x => x.Key == nameof(DataRefreshInterval))?.NumberValue) ?? FallbackDataRefreshInterval;
 
         MaxResults = (settings?.AdditionalOptions?.FirstOrDefault(x => x.Key == nameof(MaxResults))?.NumberValue) ?? FallbackMaxResults;
+
+        var allTracked = settings?.AdditionalOptions?.FirstOrDefault(x => x.Key == nameof(AllTrackedUsers));
+        AllTrackedUsers = allTracked?.Value ?? FallbackAllTrackedUsers;
+
+        MinVersionUsage = (settings?.AdditionalOptions?.FirstOrDefault(x => x.Key == nameof(MinVersionUsage))?.NumberValue) ?? FallbackMinVersionUsage;
     }
 }
