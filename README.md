@@ -2,7 +2,7 @@
 
 PowerToys Run plugin which searches [caniuse.com](https://caniuse.com/) and shows browser support.
 
-This fork of [skttl/ptrun-caniuse](https://github.com/skttl/ptrun-caniuse) also searches the CSS properties, HTML elements, and JS APIs that caniuse.com lists on top of the GitHub feature database.
+The plugin also searches the CSS properties, HTML elements, and JS APIs that caniuse.com lists on top of the GitHub feature database.
 
 ![Code_I8YObdOujG](https://github.com/user-attachments/assets/0be4dcfc-7296-4e47-9701-097661f15425)
 
@@ -31,7 +31,7 @@ The first search after the cache expires downloads the feature database and the 
 ### Via [ptr](https://github.com/8LWXpg/ptr)
 
 ```shell
-ptr add CanIUse netsvetoch/ptrun-caniuse
+ptr add CanIUse skttl/ptrun-caniuse
 ```
 
 ### Manual install
@@ -42,7 +42,6 @@ ptr add CanIUse netsvetoch/ptrun-caniuse
 
 ## Acknowledgments
 
-- [skttl](https://github.com/skttl) — original [ptrun-caniuse](https://github.com/skttl/ptrun-caniuse)
 - [Henrik Lau Eriksson](https://github.com/hlaueriksson) — [Visual Studio template for PowerToys Run plugins](https://github.com/hlaueriksson/Community.PowerToys.Run.Plugin.Templates)
 - [Nick](https://github.com/N0I0C0K) — release workflow ideas from [PowerTranslator](https://github.com/N0I0C0K/PowerTranslator)
 - [caniuse.com](https://caniuse.com/) and [web-features](https://github.com/web-platform-dx/web-features/) — support data
